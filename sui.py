@@ -1006,12 +1006,14 @@ def params(ctx, json_output, verbose, prompt, files):
 @cli.command()
 @click.option('-o', '--original-prompt', is_flag=True,
     help='if original_prompt is present, print that instead')
+@click.option('-e', '--enhanced-prompt', is_flag=True,
+    help='if "Enhanced Prompt" field is present, print that instead')
 @click.argument('files', nargs=-1)
 @click.pass_context
-def prompt(ctx, original_prompt, files):
+def prompt(ctx, original_prompt, enhanced_prompt, files):
     """shortcut for 'params -p'"""
     for file in files:
-        if original_prompt:
+        if original_prompt or enhanced_prompt:
             params = get_file_params(file, verbose=True)
         else:
             params = get_file_params(file)
@@ -1020,6 +1022,12 @@ def prompt(ctx, original_prompt, files):
                 if 'sui_extra_data' in params:
                     if 'original_prompt' in params['sui_extra_data']:
                         print(params['sui_extra_data']['original_prompt'])
+                    else:
+                        print(params['sui_image_params']['prompt'])
+            elif enhanced_prompt:
+                if 'sui_extra_data' in params:
+                    if 'Enhanced Prompt' in params['sui_extra_data']:
+                        print(params['sui_extra_data']['Enhanced Prompt'])
                     else:
                         print(params['sui_image_params']['prompt'])
             else:

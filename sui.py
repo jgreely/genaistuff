@@ -641,7 +641,7 @@ def get_file_params(file:str, verbose=False):
                             params = j
             elif image.format == 'WEBP':
                 metadata = stealth.load(file)
-                if metadata:
+                if metadata and metadata != '{}':
                     j = json.loads(metadata)
                     if sui := j["sui_image_params"]:
                         params = sui

@@ -98,6 +98,9 @@ path. Yes, the best way to deal with EXIF in Python is a Perl script.
   is useful for locating near-duplicate poses that are worded differently
   enough to sneak past `dedupelines.py`.
 
+* split-refsheet.sh - use ImageMagick to extract non-overlapping components
+  from a character reference sheet, assuming a clean white background.
+
 * styles-llm.txt - random art styles generated with
   `qwen3.8-flash-next-iq3_xxs` using
   [Strata](https://github.com/niko1221/strata), tested against Krea 2

@@ -21,7 +21,7 @@ fi
 
 bboxes=$(magick $image -fuzz 10% -fill black -opaque white \
     -draw "color 0,0 floodfill" \
-    -draw "color 2431,1663 floodfill" \
+    -draw "color %[fx:w-1],%[fx:h-1] floodfill" \
     -fill white +opaque black -type bilevel \
     -define connected-components:verbose=true \
     -define connected-components:area-threshold=$threshold \
